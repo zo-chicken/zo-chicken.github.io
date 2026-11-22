@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Lune → Fort">
 <meta name="description" content="Passe d'un mot à l'autre en changeant une lettre à la fois. 1 ou 2 joueurs sur le même téléphone, 2 minutes chrono.">
 <title>Lune → Fort · le jeu des mots</title>
+<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -231,6 +232,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   </div>
   <p class="rules">À chaque tour : <b>change une seule lettre</b> pour former un vrai mot. Le mot garde toujours le même nombre de lettres.<br>Atteins le mot cible en moins de <b>2 minutes</b>. À deux, vous jouez chacun votre tour.</p>
   <p class="stats-line" id="statsLine"></p>
+  <p class="stats-line" style="opacity:.6">Version 4 · une lettre changée par tour, mots de même longueur</p>
 </section>
 
 <!-- GAME -->
@@ -267,7 +269,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <!-- OVERLAY -->
 <div class="ov hidden" id="ov"><div class="card" id="card"></div></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=4"></script>
 <script>
 "use strict";
 /* ================= DATA ================= */
@@ -343,7 +345,7 @@ let G = null; // game state
 const COLORS = ['var(--p1)','var(--p2)'];
 
 function pickPuzzle(diff){
-  const list = PUZ[diff]; const seen = store.get('seen_'+diff, []);
+  const list = PUZ[diff].filter(p => p[0].length===p[1].length); const seen = store.get('seen_'+diff, []);
   let pool = list.filter(p => !seen.includes(p[0]+p[1]));
   if(!pool.length){ pool = list; store.set('seen_'+diff, []); }
   const p = pool[Math.floor(Math.random()*pool.length)];
@@ -702,7 +704,9 @@ function confetti(){
 }
 
 goHome();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Supprime toute ancienne version gardée en mémoire par le téléphone
+if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{}); }
+if(window.caches){ caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{}); }
 </script>
 </body>
 </html>
