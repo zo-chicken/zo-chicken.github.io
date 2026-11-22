@@ -229,7 +229,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <button class="big" id="btnPlay">Jouer</button>
     <button class="ghost" id="btnClassic">Le défi original : LUNE → FORT</button>
   </div>
-  <p class="rules">À chaque tour : <b>change</b>, <b>ajoute</b> ou <b>retire</b> une seule lettre pour former un vrai mot.<br>Atteins le mot cible en moins de <b>2 minutes</b>. À deux, vous jouez chacun votre tour.</p>
+  <p class="rules">À chaque tour : <b>change une seule lettre</b> pour former un vrai mot. Le mot garde toujours le même nombre de lettres.<br>Atteins le mot cible en moins de <b>2 minutes</b>. À deux, vous jouez chacun votre tour.</p>
   <p class="stats-line" id="statsLine"></p>
 </section>
 
@@ -259,7 +259,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div class="who"><span class="dot"></span><div><span id="whoName">Joueur 1</span><small id="whoSub">à toi de jouer</small></div></div>
     <div class="scores" id="scores"></div>
   </div>
-  <div class="hint" id="hint">Touche une lettre pour la changer, ou un + pour en ajouter.</div>
+  <div class="hint" id="hint">Touche une lettre du mot, puis tape la nouvelle.</div>
 
   <div class="kb" id="kb"></div>
 </section>
@@ -312,10 +312,8 @@ const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function neighbors(w, S){
   const out = [];
   for(let i=0;i<w.length;i++){
-    const d = w.slice(0,i)+w.slice(i+1); if(d.length>=2 && S.has(d)) out.push(d);
     for(const c of ALPHA){ if(c!==w[i]){ const s = w.slice(0,i)+c+w.slice(i+1); if(S.has(s)) out.push(s); } }
   }
-  if(w.length<8) for(let i=0;i<=w.length;i++) for(const c of ALPHA){ const s = w.slice(0,i)+c+w.slice(i); if(S.has(s)) out.push(s); }
   return out;
 }
 function shortest(from, to, avoid){
@@ -362,7 +360,7 @@ function newGame(puz){
   $('#challenge').innerHTML = `Passe de <b>${G.start}</b> à <b>${G.target}</b>`;
   $('#par').textContent = 'Par ' + G.par;
   show('game'); render(); updateTimer();
-  hint('Touche une lettre pour la changer, ou un + pour en ajouter.');
+  hint('Touche une lettre du mot, puis tape la nouvelle.');
   intro();
 }
 
@@ -376,22 +374,20 @@ function hint(msg, cls=''){
 /* ================= RENDER ================= */
 function tileSize(n){
   const bw = $('#board').clientWidth - 32;
-  const slots = (n+1) * .28;
+  const slots = (n-1) * .16;
   return Math.max(30, Math.min(76, Math.floor(bw / (n + slots))));
 }
 function render(){
   const w = G.word, wrap = $('#word');
   const pending = G.pending; // {cand, kind}
   const shown = pending ? pending.cand : w;
-  const n = shown.length + (G.sel && G.sel.t==='slot' && !pending ? 1 : 0);
+  const n = shown.length;
   const ts = tileSize(Math.max(n, G.target.length, 4));
   wrap.style.setProperty('--ts', ts+'px');
   let h = '';
-  const addSlot = i => { h += `<div class="slot" data-slot="${i}"></div>`; };
-  for(let i=0;i<=w.length && !pending;i++){
-    if(G.sel && G.sel.t==='slot' && G.sel.i===i){ h += `<div class="tile ghost-ins" data-slot="${i}"></div>`; }
-    else addSlot(i);
-    if(i<w.length){
+  for(let i=0;i<w.length && !pending;i++){
+    if(i) h += `<div style="width:${ts*.16}px;flex:none"></div>`;
+    {
       const cls = ['tile'];
       if(G.sel && G.sel.t==='tile' && G.sel.i===i) cls.push('sel');
       if(G.target[i]===w[i]) cls.push('match');
@@ -399,7 +395,7 @@ function render(){
       h += `<div class="${cls.join(' ')}" data-tile="${i}">${w[i]}</div>`;
     }
   }
-  if(pending){ for(const ch of shown) h += `<div class="tile bad" style="margin:0 ${ts*.14}px">${ch}</div>`; }
+  if(pending){ [...shown].forEach((ch,i)=>{ if(i) h += `<div style="width:${ts*.16}px;flex:none"></div>`; h += `<div class="tile bad">${ch}</div>`; }); }
   wrap.innerHTML = h;
   G.anim = null;
 
@@ -435,12 +431,12 @@ function setTurn(i){
 /* ================= INPUT ================= */
 $('#word').addEventListener('pointerdown', e => {
   if(!G || G.over || !G.running || G.pending) return;
-  const t = e.target.closest('[data-tile],[data-slot]'); if(!t) return;
+  const t = e.target.closest('[data-tile]'); if(!t) return;
   e.preventDefault();
-  const sel = t.dataset.tile!=null ? {t:'tile', i:+t.dataset.tile} : {t:'slot', i:+t.dataset.slot};
+  const sel = {t:'tile', i:+t.dataset.tile};
   if(G.sel && G.sel.t===sel.t && G.sel.i===sel.i) G.sel = null; else G.sel = sel;
   sfx.sel(); buzz(8);
-  hint(G.sel ? (G.sel.t==='tile' ? `Tape une lettre pour remplacer « ${G.word[G.sel.i]} », ou ⌫ pour la retirer.` : 'Tape la lettre à ajouter ici.') : 'Touche une lettre pour la changer, ou un + pour en ajouter.');
+  hint(G.sel ? `Tape la nouvelle lettre pour remplacer « ${G.word[G.sel.i]} »` : 'Touche une lettre du mot, puis tape la nouvelle.');
   render();
 });
 
@@ -449,19 +445,11 @@ function press(key){
   if(key==='HINT') return useHint();
   if(key==='UNDO') return undo();
   sfx.key(); buzz(5);
-  if(!G.sel){ hint('Choisis d’abord une lettre ou un +', 'err'); return; }
-  const w = G.word; let cand;
-  if(key==='DEL'){
-    if(G.sel.t!=='tile'){ G.sel=null; render(); return; }
-    cand = w.slice(0,G.sel.i) + w.slice(G.sel.i+1);
-  } else if(G.sel.t==='tile'){
-    if(w[G.sel.i]===key) return;
-    cand = w.slice(0,G.sel.i) + key + w.slice(G.sel.i+1);
-  } else {
-    if(w.length>=8){ hint('8 lettres maximum', 'err'); return; }
-    cand = w.slice(0,G.sel.i) + key + w.slice(G.sel.i);
-  }
-  attempt(cand);
+  if(key==='DEL'){ G.sel=null; hint('Touche une lettre du mot, puis tape la nouvelle.'); render(); return; }
+  if(!G.sel){ hint('Touche d’abord la lettre à changer', 'err'); return; }
+  const w = G.word;
+  if(w[G.sel.i]===key) return;
+  attempt(w.slice(0,G.sel.i) + key + w.slice(G.sel.i+1));
 }
 
 function attempt(cand){
@@ -509,7 +497,7 @@ function useHint(){
   if(!p || p.length<2){ hint('Pas de chemin trouvé… essaie d’annuler', 'err'); return; }
   G.left = Math.max(1, G.left - 10); G.hints++; updateTimer();
   const nx = p[1], d = diff(G.word, nx);
-  G.sel = d.type==='new' ? {t:'slot', i:d.i} : {t:'tile', i:d.i};
+  G.sel = {t:'tile', i:d.i};
   hint(`Indice (−10 s) : essaie « ${nx} » · encore ${p.length-1} coup${p.length>2?'s':''}`, 'good');
   sfx.sel(); render();
 }
@@ -539,9 +527,9 @@ window.addEventListener('keydown', e => {
     else if(k==='ARROWLEFT' || k==='ARROWRIGHT'){
       if(!G || !G.running) return; e.preventDefault();
       // cycle through positions: slot0 tile0 slot1 tile1 ...
-      const max = G.word.length*2; let pos = G.sel ? (G.sel.t==='slot' ? G.sel.i*2 : G.sel.i*2+1) : -1;
-      pos = k==='ARROWLEFT' ? (pos<=0 ? max : pos-1) : (pos>=max ? 0 : pos+1);
-      G.sel = pos%2===0 ? {t:'slot', i:pos/2} : {t:'tile', i:(pos-1)/2}; render();
+      const n = G.word.length; let pos = G.sel ? G.sel.i : -1;
+      pos = k==='ARROWLEFT' ? (pos<=0 ? n-1 : pos-1) : (pos>=n-1 ? 0 : pos+1);
+      G.sel = {t:'tile', i:pos}; render();
     }
   }
 });
@@ -583,7 +571,7 @@ function intro(){
     <div class="sub">${G.diff==='classique' ? 'Défi original' : 'Défi ' + G.diff}</div>
     <h2>Passe de… à…</h2>
     <div class="duo">${wordTiles(G.start)}<span class="to">↓</span>${wordTiles(G.target,'t')}</div>
-    <p>Une lettre à la fois : change, ajoute ou retire.<br>Le meilleur chemin fait <b style="color:var(--ink)">${G.par} coups</b>.</p>
+    <p>Change une seule lettre à chaque tour.<br>Le meilleur chemin fait <b style="color:var(--ink)">${G.par} coups</b>.</p>
     ${two ? `<p style="margin-top:10px"><b style="color:var(--p1)">${esc(cfg.names[0])}</b> commence, puis <b style="color:var(--p2)">${esc(cfg.names[1])}</b>.</p>` : ''}
     <div class="gap"></div>
     <button class="big" id="go">C’est parti · 2:00</button>`);
