@@ -1,5 +1,5 @@
 :HL["/_next/static/chunks/1-difakpv6yaw.css","style"]
-:HL["/_next/static/chunks/0vdk0ayhfdcjv.css","style"]
+:HL["/_next/static/chunks/1qfe4aeny6m3e.css","style"]
 :HL["/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/brand/logo-light.webp","image"]
@@ -8,4 +8,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"atelier-maison","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"realisations","h":262208,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":262144,"c":"$Q2"}]]
-0:{"b":"e6w2q7ed6u31KWNYWo0tS","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"sYxJqTbOPl1fI9rTVNfUa","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
