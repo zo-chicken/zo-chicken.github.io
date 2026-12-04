@@ -2,10 +2,10 @@
 :HL["/_next/static/chunks/2gskmqno99_1e.css","style"]
 :HL["/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/chunks/0h8b0zfcjs0bz.css","style"]
+:HL["/_next/static/chunks/12yghqf7me6jb.css","style"]
 :HL["/brand/logo-light.webp","image"]
 :HL["/brand/logo-x-only.webp","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"expertises-designs","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","c":"$Q2"}]]
-0:{"b":"7tPlEsSYV-mM_XuW3RkZ6","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"hLy0r3BnAF0Se6LfNKOsT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
