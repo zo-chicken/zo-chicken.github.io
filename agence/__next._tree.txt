@@ -1,5 +1,5 @@
 :HL["/_next/static/chunks/1-difakpv6yaw.css","style"]
-:HL["/_next/static/chunks/20nqtigem7aga.css","style"]
+:HL["/_next/static/chunks/08vso512bgq_t.css","style"]
 :HL["/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/brand/logo-light.webp","image"]
@@ -7,4 +7,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"agence","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","c":"$Q2"}]]
-0:{"b":"WXcocpRmJ4bfae-xluMd_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"2qZ58TzHoAspbQ_TUs_Ic","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
