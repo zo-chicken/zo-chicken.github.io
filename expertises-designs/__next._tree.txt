@@ -1,0 +1,11 @@
+:HL["/_next/static/chunks/1-difakpv6yaw.css","style"]
+:HL["/_next/static/chunks/0vdk0ayhfdcjv.css","style"]
+:HL["/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/0hop3wkmx1djo.css","style"]
+:HL["/brand/logo-light.webp","image"]
+:HL["/brand/logo-x-only.webp","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"expertises-designs","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(site)","c":"$Q2"}]]
+0:{"b":"e6w2q7ed6u31KWNYWo0tS","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
